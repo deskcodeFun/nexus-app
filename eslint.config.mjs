@@ -1,41 +1,41 @@
-import antfu from '@antfu/eslint-config'
 
-// @ts-check
-import withNuxt from './.nuxt/eslint-config.mjs'
+import antfu from "@antfu/eslint-config";
 
-export default withNuxt(antfu({
-  type: 'app',
-  vue: true,
-  typescript: true,
-  typescript: { tsconfigPath: 'tsconfig.json' },
-  formatters: true,
-  stylistic: {
-    indent: 2,
-    semi: true,
-    quotes: 'double',
-  },
-}, {
-  rules: {
-    'ts/no-redeclare': 'off',
-    'ts/consistent-type-definitions': 'error',
-    'no-console': 'warn',
-    'antfu/no-top-level-await': 'off',
-    'node/prefer-global/process': 'off',
-    'node/no-process-env': 'error',
-    'perfectionist/sort-imports': [
-      'error',
-      {
-      // tsconfigRootDir: '.',
-        type: 'alphabetical',
-        order: 'asc',
+import withNuxt from "./.nuxt/eslint-config.mjs";
+
+export default withNuxt(
+  antfu({
+    type: "app",
+    vue: true,
+    typescript: true,
+    formatters: true,
+    stylistic: {
+      indent: 2,
+      semi: true,
+      quotes: "double",
+    },
+  }, {
+         rules: {
+        "ts/no-redeclare": "off",
+        "ts/consistent-type-definitions": ["error", "type"],
+        "no-console": ["warn"],
+        "antfu/no-top-level-await": ["off"],
+        "node/prefer-global/process": ["off"],
+        "node/no-process-env": ["error"],
+        "perfectionist/sort-imports": ["error", {
+          type: "alphabetical",
+          order: "asc",
+        }],
+        "unicorn/filename-case": ["error", {
+          case: "kebabCase",
+          ignore: ["README.md"],
+        }],
+        "style/array-bracket-spacing": "off",
+        "style/object-curly-spacing": "off",
+        "style/object-property-newline": "off",
+        "vue/array-bracket-spacing": "off",
+        "vue/object-curly-spacing": "off",
+        "vue/object-property-newline": "off",
       },
-    ],
-    'unicorn/filename-case': [
-      'error',
-      {
-        case: 'kebabCase',
-        ignore: ['README.md'],
-      },
-    ],
-  },
-}))
+  }),
+);
