@@ -6,7 +6,7 @@ import withNuxt from './.nuxt/eslint-config.mjs'
 export default withNuxt(antfu({
   type: 'app',
   vue: true,
-  // typescript: true,
+  typescript: true,
   typescript: { tsconfigPath: 'tsconfig.json' },
   formatters: true,
   stylistic: {
@@ -17,11 +17,11 @@ export default withNuxt(antfu({
 }, {
   rules: {
     'ts/no-redeclare': 'off',
-    'ts/consistent-type-definitions': ['error', 'type'],
-    'no-console': ['warn'],
-    'antfu/no-top-level-await': ['off'],
-    'node/prefer-global/process': ['off'],
-    'node/no-process-env': ['error'],
+    'ts/consistent-type-definitions': 'error',
+    'no-console': 'warn',
+    'antfu/no-top-level-await': 'off',
+    'node/prefer-global/process': 'off',
+    'node/no-process-env': 'error',
     'perfectionist/sort-imports': [
       'error',
       {
